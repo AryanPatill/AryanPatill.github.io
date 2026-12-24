@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aryan Patil — Data Engineer</title>
-<meta name="description" content="Aryan Patil, data engineer and MS Data Science student at RIT. Projects sync live from GitHub.">
-<meta name="theme-color" content="#F4F1EA">
+<title>Aryan Patil — Data Science, RIT</title>
+<meta name="description" content="Aryan Patil. Master’s student in Data Science at Rochester Institute of Technology, Rochester, New York.">
+<meta name="theme-color" content="#0A0F2A">
 <script>
   // Runs before paint: gate JS-only and motion-only styles so the page is fully readable without JS.
   document.documentElement.classList.add('js');
@@ -14,146 +14,292 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.github.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,400..800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<canvas id="circuit" aria-hidden="true"></canvas>
+
 <header class="site-head" id="top">
-  <div class="wrap">
-    <a class="brand" href="#top">Aryan Patil</a>
+  <div class="wrap glass">
+    <a class="brand" href="#about">Aryan Patil</a>
     <nav class="site-nav" aria-label="Sections">
       <ul>
-        <li><a href="#work">Index</a></li>
-        <li><a href="#side">Side</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#stack">Stack</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#work">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#path">Path</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#next">Next lap</a></li>
+        <li><a href="#side">Pit stop</a></li>
       </ul>
     </nav>
+    <a class="talk" href="#contact">Let’s talk</a>
   </div>
 </header>
 
+<!-- Each .view is one screen. main.js shows the one named in the address (#work, #about, …). Without JS they stack in order. -->
 <main id="main">
-  <!-- HERO -->
-  <section class="wrap hero" aria-labelledby="hero-name">
-    <div class="hero-grid" aria-hidden="true"></div>
-    <div class="hero-top label">
-      <span>Data engineer</span>
-      <span>Rochester, New York</span>
+  <!-- HOME: the circuit. circuit.js pins the .corner links to the 3D icons; without 3D they are a plain list. The name opens About. -->
+  <section class="view home" id="home" data-title="Home" aria-labelledby="hero-name">
+    <div class="wrap intro">
+      <h1 class="hero-name" id="hero-name" tabindex="-1"><a href="#about">Aryan<br>Patil</a></h1>
+      <p class="statement">I look for the tenth of a second hiding in the data.</p>
+      <p class="role">Master’s student in Data Science at Rochester Institute of Technology, Rochester, New York.</p>
+      <p class="more"><a href="#about">About me <span aria-hidden="true">→</span></a></p>
     </div>
-    <h1 class="hero-name" id="hero-name">
-      <span class="line line-1"><span>Aryan</span></span>
-      <span class="line line-2"><span>Patil</span></span>
-    </h1>
-    <div class="hero-foot grid12">
-      <a class="hero-link" href="#work">Project index <span aria-hidden="true">↓</span></a>
-      <div class="hero-say">
-        <!-- Reworded from the old tagline ("Bridging the gap between raw data and actionable strategy."). Edit freely. -->
-        <p class="statement">I build data pipelines and the analytics that run on them.</p>
-        <p class="role"><b>Data engineer</b> · MS Data Science, Rochester Institute of Technology</p>
+    <nav class="corners" aria-label="Circuit">
+      <a class="corner" data-stop="work" href="#work"><b>Projects</b></a>
+      <a class="corner" data-stop="experience" href="#experience"><b>Experience</b></a>
+      <a class="corner" data-stop="path" href="#path"><b>Path</b></a>
+      <a class="corner" data-stop="resume" href="#resume"><b>Resume</b></a>
+      <a class="corner" data-stop="next" href="#next"><b>Next lap</b></a>
+      <a class="corner" data-stop="side" href="#side"><b>Pit stop</b></a>
+    </nav>
+    <!-- Rolling trackside board. The list is there twice so the loop has no gap: change both. -->
+    <div class="board">
+      <ul><li>Open to roles for 2027</li><li>Data Science</li><li>Data Engineering</li><li>Machine Learning</li><li>Internships and co-ops from January 2027</li><li>Part-time</li><li>Full-time from January 2028</li><li>On the grid, ready for a team</li><li>Hiring? Let’s talk</li></ul>
+      <ul aria-hidden="true"><li>Open to roles for 2027</li><li>Data Science</li><li>Data Engineering</li><li>Machine Learning</li><li>Internships and co-ops from January 2027</li><li>Part-time</li><li>Full-time from January 2028</li><li>On the grid, ready for a team</li><li>Hiring? Let’s talk</li></ul>
+    </div>
+  </section>
+
+  <!-- ABOUT: opened by the name. Everything about Aryan is here. -->
+  <section class="view" id="about" data-title="About" aria-labelledby="about-title">
+    <div class="wrap panels">
+      <header class="glass view-head">
+        <h2 class="view-title" id="about-title" tabindex="-1">Aryan Patil</h2>
+        <p class="view-note">Master’s student in Data Science at Rochester Institute of Technology, Rochester, New York.</p>
+      </header>
+      <div class="glass">
+        <p class="lede">I treat a hard question the way a driver treats a corner: look far ahead, find the line, and go through it <em>a little better every lap</em>. I ask first, check twice, and explain the answer so that anyone can use it.</p>
+        <dl class="ledger">
+          <div><dt>Now</dt><dd>MS in Data Science at RIT, class of 2027</dd></div>
+          <div><dt>Open to roles in</dt><dd>India, USA, Europe, Singapore, Australia</dd></div>
+          <div><dt>Work authorization</dt><dd>India <span>citizen</span> · USA <span>F-1 visa</span> · Europe, Singapore, Australia <span>need sponsorship</span></dd></div>
+          <div><dt>Certifications</dt><dd>Cloud Computing Using AWS <span>IBM</span> · AI Engineer Professional <span>Udemy</span> · McKinsey Forward Program</dd></div>
+        </dl>
       </div>
-    </div>
-  </section>
-
-  <!-- INDEX (projects) -->
-  <section id="work" class="wrap section" aria-labelledby="work-title">
-    <div class="index-head">
-      <h2 class="sec-title" id="work-title">Index</h2>
-      <p class="status" id="work-status" aria-live="polite">Loading projects from GitHub</p>
-    </div>
-    <div class="filters" id="filters" role="group" aria-label="Filter projects by language"></div>
-    <p class="sr-only" id="filter-status" aria-live="polite"></p>
-    <ol class="rows" id="rows" aria-labelledby="work-title" aria-busy="true"></ol>
-  </section>
-
-  <!-- SIDE PROJECTS (written by hand). To add one: copy an <li>, put it first, and add its repo to CONFIG.alwaysExclude in main.js so the Index does not list it too. -->
-  <section id="side" class="wrap section grid12 sec" aria-labelledby="side-title">
-    <h2 class="sec-title" id="side-title">Side projects</h2>
-    <div class="sec-body">
-      <p class="sec-note">Small things I make to relax and to learn.</p>
-      <ul class="side-list">
-        <li>
-          <img src="images/it-learns-to-walk.webp" alt="A drawn giraffe in a party hat races a striped rival" width="1200" height="675" loading="lazy" decoding="async">
-          <div>
-            <h3>It learns to walk</h3>
-            <p class="desc">An idle game in the browser. Draw any creature, and it finds out by trial and error how to walk with that body. Then it races ten rivals for their hats.</p>
-            <ul class="tags" aria-label="Topics"><li>chill</li><li>game</li><li>javascript</li><li>evolution-strategy</li></ul>
-            <p class="act">
-              <a href="https://0bullet0.itch.io/it-learns-to-walk" rel="noopener">Play on itch.io</a>
-              <a href="https://github.com/AryanPatill/it-learns-to-walk" rel="noopener">Code on GitHub</a>
-            </p>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ABOUT (+ education) -->
-  <section id="about" class="wrap section grid12 sec" aria-labelledby="about-title">
-    <h2 class="sec-title" id="about-title">About</h2>
-    <div class="sec-body">
-      <!-- Reworded from the old About ("...bridging the gap... My passion is data engineering: building the robust pipelines..."). Edit freely. -->
-      <p class="lede">I’m a Data Science master’s student at RIT. My focus is <em>data engineering</em>: building the pipelines and architectures that make advanced analytics possible.</p>
-      <dl class="ledger">
-        <div><dt>Open to roles in</dt><dd>India, USA, Europe, Singapore, Australia</dd></div>
-        <div><dt>Work authorization</dt><dd>India <span>citizen</span> · USA <span>F-1 visa</span> · Europe, Singapore, Australia <span>need sponsorship</span></dd></div>
-        <div><dt>Graduating</dt><dd>Class of 2027</dd></div>
-      </dl>
-      <h3 class="label sub" id="education">Education</h3>
-      <ol class="ledger">
-        <li>
-          <span class="k num">2025 – present</span>
-          <span><span class="deg">Master’s in Data Science</span><span class="org">Rochester Institute of Technology, Rochester, New York</span></span>
-        </li>
-        <li>
-          <span class="k num">2022 – 2025</span>
-          <span><span class="deg">Bachelor’s in AI &amp; Data Science</span><span class="org">New Horizon Institute of Technology, Thane, India</span></span>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- QUOTE -->
-  <div class="quote">
-    <div class="wrap grid12">
+      <div class="glass" id="skills">
+        <h3 class="sec-title">What I work with</h3>
+        <dl class="ledger">
+          <div><dt>Languages</dt><dd>Python, SQL, R, Java, JavaScript, C++</dd></div>
+          <div><dt>Data and backend</dt><dd>pandas, NumPy, SciPy, asyncio, FastAPI, PostgreSQL, MySQL, SQLite, SQLAlchemy, ETL, stream processing</dd></div>
+          <div><dt>ML and statistics</dt><dd>scikit-learn, XGBoost, PyTorch, TensorFlow, Random Forest, K-Means, PCA, Monte Carlo, hypothesis testing</dd></div>
+          <div><dt>Language and vision</dt><dd>Hugging Face Transformers, NLTK, sentiment analysis, LLM APIs, computer vision</dd></div>
+          <div><dt>Cloud and tools</dt><dd>AWS (S3, EC2, Lambda), Docker, Supabase, Git</dd></div>
+          <div><dt>Visualization</dt><dd>Tableau, Power BI, Streamlit, Plotly, Chart.js, Matplotlib, Seaborn</dd></div>
+        </dl>
+      </div>
+      <div class="glass" id="stack">
+        <h3 class="sec-title">On GitHub</h3>
+      <p class="sec-note">Counted from the primary language of each public repository.</p>
+      <ul class="langs" id="langs" aria-busy="true"></ul>
+      <div class="topics" id="topics-wrap" hidden>
+        <h4>Most-used topics</h4>
+        <ul id="topics"></ul>
+      </div>
+      </div>
+      <div class="glass quote">
       <blockquote>
         <p id="quote-text">“Preoccupied with a single leaf, you won’t see the tree.”</p>
         <footer>— <cite>Vagabond</cite> (Miyamoto Musashi)</footer>
       </blockquote>
-    </div>
-  </div>
-
-  <!-- STACK (computed from GitHub) -->
-  <section id="stack" class="wrap section grid12 sec" aria-labelledby="stack-title">
-    <h2 class="sec-title" id="stack-title">Stack</h2>
-    <div class="sec-body">
-      <p class="sec-note">Counted from the primary language of each public repository.</p>
-      <ul class="langs" id="langs" aria-busy="true"></ul>
-      <div class="topics" id="topics-wrap" hidden>
-        <h3>Most-used topics</h3>
-        <ul id="topics"></ul>
       </div>
+      <a class="glass onward" href="#work"><span>Next corner</span> <b>Projects <i aria-hidden="true">→</i></b></a>
+    </div>
+  </section>
+
+  <!-- PROJECTS (from GitHub) -->
+  <section class="view" id="work" data-title="Projects" aria-labelledby="work-title">
+    <div class="wrap panels">
+      <header class="glass view-head">
+        <h2 class="view-title" id="work-title" tabindex="-1">Projects</h2>
+        <p class="view-note">Data engineering, analytics and machine learning. This list updates from GitHub.</p>
+      </header>
+      <div class="glass">
+        <p class="status" id="work-status" aria-live="polite">Loading projects from GitHub</p>
+        <div class="filters" id="filters" role="group" aria-label="Filter projects by language"></div>
+        <p class="sr-only" id="filter-status" aria-live="polite"></p>
+        <ol class="rows" id="rows" aria-labelledby="work-title" aria-busy="true"></ol>
+      </div>
+      <a class="glass onward" href="#experience"><span>Next corner</span> <b>Experience <i aria-hidden="true">→</i></b></a>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE. To add a job: copy an <li>, put it first, and write the dates in .k -->
+  <section class="view" id="experience" data-title="Experience" aria-labelledby="experience-title">
+    <div class="wrap panels">
+      <header class="glass view-head">
+        <h2 class="view-title" id="experience-title" tabindex="-1">Experience</h2>
+        <p class="view-note">Teaching and mentoring at RIT.</p>
+      </header>
+      <div class="glass">
+        <ol class="ledger">
+          <li>
+            <span class="k num">Jul 2026 – 17 Dec 2026</span>
+            <div><h3 class="deg">Graduate Teaching Assistant</h3><p class="org">DSCI 633, Foundations of Data Science &amp; Analytics. Rochester Institute of Technology</p>
+              <ul class="points">
+                <li>Delivered lectures, ran review sessions and held office hours for graduate students in a core data science and ML course.</li>
+                <li>Created homework and class assignments, prepared lecture notes and graded submissions.</li>
+              </ul></div>
+          </li>
+          <li>
+            <span class="k num">Dec 2025 – present</span>
+            <div><h3 class="deg">Member, Society of Software Engineers</h3><p class="org">Rochester Institute of Technology</p>
+              <ul class="points">
+                <li>Mentor fellow students on their software projects and help them solve technical questions.</li>
+              </ul></div>
+          </li>
+        </ol>
+      </div>
+      <a class="glass onward" href="#path"><span>Next corner</span> <b>Path <i aria-hidden="true">→</i></b></a>
+    </div>
+  </section>
+
+  <!-- PATH, oldest first. School and diploma: fill in the two rows below, then remove the comment marks around them. -->
+  <section class="view" id="path" data-title="Path" aria-labelledby="path-title">
+    <div class="wrap panels">
+      <header class="glass view-head">
+        <h2 class="view-title" id="path-title" tabindex="-1">Path</h2>
+        <p class="view-note">From Thane, India, to Rochester, New York.</p>
+      </header>
+      <div class="glass">
+        <ol class="ledger" id="education">
+          <!--
+          <li>
+            <span class="k num">YEARS</span>
+            <div><h3 class="deg">School</h3><p class="org">SCHOOL NAME, CITY</p></div>
+          </li>
+          <li>
+            <span class="k num">YEARS</span>
+            <div><h3 class="deg">Diploma in FIELD</h3><p class="org">COLLEGE NAME, CITY</p></div>
+          </li>
+          -->
+          <li>
+            <span class="k num">2022 – 2025</span>
+            <div><h3 class="deg">Bachelor of Engineering</h3><p class="org">New Horizon Institute of Technology &amp; Management, Thane, India</p><p class="field">AI &amp; Data Science <span>· GPA 3.38 / 4.0</span></p></div>
+          </li>
+          <li>
+            <span class="k num">2025 – 2027</span>
+            <div><h3 class="deg">Master of Science</h3><p class="org">Rochester Institute of Technology, Rochester, New York</p><p class="field">Data Science <span>· GPA 3.78 / 4.0</span></p><p class="org">Machine learning, NLP, applied statistics, database design, software construction</p></div>
+          </li>
+        </ol>
+      </div>
+      <a class="glass onward" href="#resume"><span>Next corner</span> <b>Resume <i aria-hidden="true">→</i></b></a>
+    </div>
+  </section>
+
+  <!-- RESUME. The files are in the resume folder: keep the names when you replace them. -->
+  <section class="view" id="resume" data-title="Resume" aria-labelledby="resume-title">
+    <div class="wrap panels">
+      <header class="glass view-head">
+        <h2 class="view-title" id="resume-title" tabindex="-1">Resume</h2>
+        <p class="view-note">Two versions. Pick the one for your region.</p>
+      </header>
+      <ul class="cvs">
+        <li class="glass cv">
+          <a class="cv-page" href="resume/Aryan_Patil_Resume_US.pdf" tabindex="-1" aria-hidden="true"><img src="images/resume-us.webp" alt="" width="900" height="1165" loading="lazy" decoding="async"></a>
+          <h3>US resume</h3>
+          <p>For roles in the United States.</p>
+          <p class="act"><a href="resume/Aryan_Patil_Resume_US.pdf" target="_blank" rel="noopener">Open PDF<span class="sr-only">, US resume</span></a> <a href="resume/Aryan_Patil_Resume_US.pdf" download>Download<span class="sr-only"> US resume</span></a></p>
+        </li>
+        <li class="glass cv">
+          <a class="cv-page" href="resume/Aryan_Patil_CV_International.pdf" tabindex="-1" aria-hidden="true"><img src="images/resume-international.webp" alt="" width="900" height="1165" loading="lazy" decoding="async"></a>
+          <h3>International CV</h3>
+          <p>For roles in Europe and everywhere else.</p>
+          <p class="act"><a href="resume/Aryan_Patil_CV_International.pdf" target="_blank" rel="noopener">Open PDF<span class="sr-only">, International CV</span></a> <a href="resume/Aryan_Patil_CV_International.pdf" download>Download<span class="sr-only"> International CV</span></a></p>
+        </li>
+      </ul>
+      <a class="glass onward" href="#next"><span>Next corner</span> <b>Next lap <i aria-hidden="true">→</i></b></a>
+    </div>
+  </section>
+
+  <!-- NEXT LAP: goals -->
+  <section class="view" id="next" data-title="Next lap" aria-labelledby="next-title">
+    <div class="wrap panels">
+      <header class="glass view-head">
+        <h2 class="view-title" id="next-title" tabindex="-1">Next lap</h2>
+        <p class="view-note">Where I am heading, and how I get there.</p>
+      </header>
+      <div class="glass goal-end">
+        <h3><span>The end goal</span> Data engineer in a Formula One team</h3>
+        <p>Cars send data every moment they are on track. I want to build the pipelines that carry it to the people who make the call.</p>
+      </div>
+      <div class="glass">
+        <h3 class="sec-title">First, the short‑term goals</h3>
+        <ol class="goals">
+          <li><h4>Finish my master’s</h4><p>Data Science at RIT, class of 2027.</p></li>
+          <li><h4>Work as a data engineer or data scientist</h4><p>On real data, at real scale, with a team I can learn from.</p></li>
+        </ol>
+      </div>
+      <a class="glass onward" href="#side"><span>Before that</span> <b>Pit stop <i aria-hidden="true">→</i></b></a>
+    </div>
+  </section>
+
+  <!-- PIT STOP: side projects, written by hand. To add one: copy an <li>, put it first, and add its repo to CONFIG.alwaysExclude in main.js so Projects does not list it too. -->
+  <section class="view" id="side" data-title="Pit stop" aria-labelledby="side-title">
+    <div class="wrap panels">
+      <header class="glass view-head">
+        <h2 class="view-title" id="side-title" tabindex="-1">Pit stop</h2>
+        <p class="view-note">Small things I make to relax and to learn.</p>
+      </header>
+      <div class="glass">
+        <ul class="side-list">
+          <li>
+            <img src="images/it-learns-to-walk.webp" alt="A drawn giraffe in a party hat races a striped rival" width="1200" height="675" loading="lazy" decoding="async">
+            <div>
+              <h3>It learns to walk</h3>
+              <p class="desc">An idle game in the browser. Draw any creature, and it finds out by trial and error how to walk with that body. Then it races ten rivals for their hats.</p>
+              <ul class="tags" aria-label="Topics"><li>chill</li><li>game</li><li>javascript</li><li>evolution-strategy</li></ul>
+              <p class="act">
+                <a href="https://0bullet0.itch.io/it-learns-to-walk" rel="noopener">Play on itch.io</a>
+                <a href="https://github.com/AryanPatill/it-learns-to-walk" rel="noopener">Code on GitHub</a>
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <a class="glass onward" href="#contact"><span>Next</span> <b>Let’s talk <i aria-hidden="true">→</i></b></a>
     </div>
   </section>
 
   <!-- CONTACT -->
-  <section id="contact" class="wrap section grid12 sec" aria-labelledby="contact-title">
-    <h2 class="sec-title" id="contact-title">Contact</h2>
-    <div class="sec-body">
-      <p class="sec-note">Email is the fastest way to reach me.</p>
-      <a class="mail" href="mailto:aryannpatill18@gmail.com">aryannpatill18@gmail.com</a>
-      <ul class="elsewhere">
-        <li><a href="https://www.linkedin.com/in/aryanpatil18/" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://github.com/AryanPatill" rel="noopener">GitHub</a></li>
-      </ul>
+  <section class="view" id="contact" data-title="Let’s talk" aria-labelledby="contact-title">
+    <div class="wrap panels">
+      <header class="glass view-head">
+        <h2 class="view-title" id="contact-title" tabindex="-1">Let’s talk</h2>
+        <p class="view-note">Send me a message here. It goes straight to my inbox.</p>
+      </header>
+      <!-- FormSubmit forwards each message as an email. The first message ever sent makes it ask Aryan to confirm the address. Without JS the form still posts normally. -->
+      <form class="glass talk-form" id="talk-form" action="https://formsubmit.co/aryannpatill18@gmail.com" method="POST">
+        <p><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required></p>
+        <p><label for="f-subject">Subject</label><input id="f-subject" name="_subject" type="text" maxlength="150" required></p>
+        <p class="wide"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="6" maxlength="5000" required></textarea></p>
+        <p class="trap" aria-hidden="true"><label for="f-honey">Leave this empty</label><input id="f-honey" name="_honey" type="text" tabindex="-1" autocomplete="off"></p>
+        <div class="wide send"><button type="submit">Send message</button><p class="sent" id="talk-status" role="status"></p></div>
+        <p class="wide small">Messages are delivered by FormSubmit, which keeps a copy for 30 days.</p>
+      </form>
+      <div class="glass">
+        <p class="sec-note">Or write to me directly</p>
+        <a class="mail" href="mailto:aryannpatill18@gmail.com">aryannpatill18@gmail.com</a>
+        <ul class="elsewhere">
+          <li><a href="https://www.linkedin.com/in/aryanpatil18/" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/AryanPatill" rel="noopener">GitHub</a></li>
+          <li><a href="#resume">Resume</a></li>
+        </ul>
+      </div>
+      <a class="glass onward" href="#home"><span>Back to</span> <b>The circuit <i aria-hidden="true">→</i></b></a>
     </div>
   </section>
 </main>
 
 <footer class="wrap">
-  <div class="site-foot grid12">
+  <div class="glass site-foot grid12">
     <p class="clock">Rochester, NY <time class="now num" id="clock"></time></p>
     <div class="pulse" aria-live="polite">
       <h2>Latest pushes</h2>
@@ -169,5 +315,6 @@
 <script type="application/json" id="inline-fallback">[{"id": null, "name": "ai-entry-level-jobs", "full_name": "AryanPatill/ai-entry-level-jobs", "owner": {"login": "AryanPatill"}, "html_url": "https://github.com/AryanPatill/ai-entry-level-jobs", "description": null, "fork": false, "archived": false, "homepage": null, "language": "Python", "stargazers_count": 0, "pushed_at": "2026-09-21T05:42:24Z", "topics": []}, {"id": null, "name": "f1-stream", "full_name": "AryanPatill/f1-stream", "owner": {"login": "AryanPatill"}, "html_url": "https://github.com/AryanPatill/f1-stream", "description": "Event-time stream processor for out-of-order F1 telemetry. Watermark-based windowing, late-data amendment, and checkpoint recovery verified against offline ground truth at 100% match vs 97.9% for arrival-order processing. Python, asyncio, Postgres, FastAPI.", "fork": false, "archived": false, "homepage": null, "language": "Python", "stargazers_count": 0, "pushed_at": "2026-09-08T04:28:49Z", "topics": ["asyncio", "data-engineering", "event-time", "fastapi", "formula1", "postgresql", "python", "stream-processing", "supabase", "watermark"]}, {"id": null, "name": "AryanPatill", "full_name": "AryanPatill/AryanPatill", "owner": {"login": "AryanPatill"}, "html_url": "https://github.com/AryanPatill/AryanPatill", "description": null, "fork": false, "archived": false, "homepage": null, "language": null, "stargazers_count": 0, "pushed_at": "2026-08-30T16:50:15Z", "topics": []}, {"id": null, "name": "adaptiveml-monitor", "full_name": "AryanPatill/adaptiveml-monitor", "owner": {"login": "AryanPatill"}, "html_url": "https://github.com/AryanPatill/adaptiveml-monitor", "description": null, "fork": false, "archived": false, "homepage": null, "language": null, "stargazers_count": 0, "pushed_at": "2026-04-27T04:49:06Z", "topics": []}, {"id": null, "name": "AryanPatill.github.io", "full_name": "AryanPatill/AryanPatill.github.io", "owner": {"login": "AryanPatill"}, "html_url": "https://github.com/AryanPatill/AryanPatill.github.io", "description": null, "fork": false, "archived": false, "homepage": null, "language": "HTML", "stargazers_count": 0, "pushed_at": "2026-02-10T14:53:39Z", "topics": []}, {"id": null, "name": "The-Quants-Cockpit", "full_name": "AryanPatill/The-Quants-Cockpit", "owner": {"login": "AryanPatill"}, "html_url": "https://github.com/AryanPatill/The-Quants-Cockpit", "description": "The Quant's Cockpit is an end-to-end financial analytics platform. It ingests real-time data into a SQL warehouse and uses Markowitz Optimization to recommend ideal asset allocations. Features include a 'Quant AI Analyst' for automated ratings and Monte Carlo simulations for risk forecasting. Built with Python, Streamlit, and SQL", "fork": false, "archived": false, "homepage": null, "language": "Python", "stargazers_count": 0, "pushed_at": "2026-02-03T01:31:30Z", "topics": ["algotrading", "data-science", "etl-pipeline", "finance", "fintech", "investment-analysis", "machine-learning", "markowitz-optimization", "monte-carlo-simulation", "plotly", "portfolio-optimization", "python", "quantitative-finance", "sql", "streamlit"]}, {"id": null, "name": "credit_risk_dashboard", "full_name": "AryanPatill/credit_risk_dashboard", "owner": {"login": "AryanPatill"}, "html_url": "https://github.com/AryanPatill/credit_risk_dashboard", "description": "Interactive ML Dashboard for Credit Risk Assessment using XGBoost & Streamlit", "fork": false, "archived": false, "homepage": null, "language": "Python", "stargazers_count": 0, "pushed_at": "2025-12-09T05:17:03Z", "topics": []}, {"id": null, "name": "F1-Race-Strategy-Simulator", "full_name": "AryanPatill/F1-Race-Strategy-Simulator", "owner": {"login": "AryanPatill"}, "html_url": "https://github.com/AryanPatill/F1-Race-Strategy-Simulator", "description": "The F1 Race Strategy Simulator is a comprehensive web application that brings the strategic complexity of Formula 1 racing to life. Users can select from all 20 current F1 drivers, 10 teams, and 24 world circuits to create authentic racing scenarios with real-time telemetry data visualization.", "fork": false, "archived": false, "homepage": null, "language": "JavaScript", "stargazers_count": 0, "pushed_at": "2025-10-22T13:25:34Z", "topics": []}, {"id": null, "name": "NewsAI-Bot", "full_name": "AryanPatill/NewsAI-Bot", "owner": {"login": "AryanPatill"}, "html_url": "https://github.com/AryanPatill/NewsAI-Bot", "description": "AI Daily News Summarizer Bot: Aggregate & summarize news from 15+ reputable sources (BBC, Reuters, CNN) with real-time AI, sentiment analysis & analytics dashboard. Built in modern JS, responsive UI, OpenAI/LangChain-ready. Showcase your AI/web/data skills. 🚀", "fork": false, "archived": false, "homepage": null, "language": "CSS", "stargazers_count": 0, "pushed_at": "2025-10-07T17:44:32Z", "topics": []}, {"id": null, "name": "Fuel-Efficiency-Prediction--Python", "full_name": "AryanPatill/Fuel-Efficiency-Prediction--Python", "owner": {"login": "AryanPatill"}, "html_url": "https://github.com/AryanPatill/Fuel-Efficiency-Prediction--Python", "description": "This is a learning project for practice, using regression on the Auto MPG dataset to predict fuel efficiency. It involves building a Neural Network with RMSprop, MSE loss, data normalization, and early stopping to prevent overfitting. Key: normalize data, use MAE/MSE, optimize model.", "fork": false, "archived": false, "homepage": null, "language": "Jupyter Notebook", "stargazers_count": 0, "pushed_at": "2025-02-01T15:08:28Z", "topics": ["data-visualization", "datapreprocessing", "deep-learning", "early-stopping", "featurescaling", "loss-functions", "machine-learning", "modelevaluation", "neural-network", "python3", "regression"]}, {"id": null, "name": "Car-Pooling-Web-APP", "full_name": "AryanPatill/Car-Pooling-Web-APP", "owner": {"login": "AryanPatill"}, "html_url": "https://github.com/AryanPatill/Car-Pooling-Web-APP", "description": "The Carpooling Web App connects users on the same route for affordable and eco-friendly travel. Built with Django and Google Maps API, it offers route optimization, real-time suggestions, and fare estimation. Technologies used include Django, Google Maps API, Bootstrap, jQuery, and JavaScript.", "fork": false, "archived": false, "homepage": null, "language": "Python", "stargazers_count": 0, "pushed_at": "2024-12-20T07:18:20Z", "topics": ["api", "css", "django", "html", "javascript", "maps", "python3"]}, {"id": null, "name": "Amazon-Review---Sentimental-Analysis-", "full_name": "AryanPatill/Amazon-Review---Sentimental-Analysis-", "owner": {"login": "AryanPatill"}, "html_url": "https://github.com/AryanPatill/Amazon-Review---Sentimental-Analysis-", "description": "Sentiment Analysis Based on Amazon Reviews", "fork": false, "archived": false, "homepage": null, "language": "Jupyter Notebook", "stargazers_count": 0, "pushed_at": "2024-12-15T06:56:46Z", "topics": ["data-visualization", "nlp-machine-learning", "python", "regression-models", "sentiment-analysis"]}, {"id": null, "name": "Twitter-Sentiment-Analysis", "full_name": "AryanPatill/Twitter-Sentiment-Analysis", "owner": {"login": "AryanPatill"}, "html_url": "https://github.com/AryanPatill/Twitter-Sentiment-Analysis", "description": "Sentiment Analysis Using Dataset (Twitter)", "fork": false, "archived": false, "homepage": null, "language": "Jupyter Notebook", "stargazers_count": 0, "pushed_at": "2024-12-15T05:57:26Z", "topics": ["ai", "clasificacion", "dataset", "machine-learning", "sentiment-analysis"]}]</script>
 
 <script src="main.js" defer></script>
+<script src="circuit.js" type="module"></script>
 </body>
 </html>

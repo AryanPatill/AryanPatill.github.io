@@ -176,7 +176,7 @@ const GitHubData = (() => {
   function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function streamSVG(name, { w = 600, hgt = 300 } = {}) {
     const r = rng(seed(name));
-    const themes = [['#16150F', '#F4F1EA', '#B8371A'], ['#EAE6DB', '#16150F', '#B8371A']];
+    const themes = [['#141B45', '#F1F0FB', '#FF6350'], ['#1E2760', '#6FD0FF', '#A583FF']];
     const [bg, fg, ac] = themes[Math.floor(r() * themes.length)];
     const svg = h('svg', { viewBox: `0 0 ${w} ${hgt}`, preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true', focusable: 'false' });
     svg.append(h('rect', { _svg: 1, width: w, height: hgt, fill: bg }));
@@ -330,36 +330,17 @@ const GitHubData = (() => {
       h('b', { text: it.title }), ' ', h('time', { datetime: it.at.toISOString(), title: fmtDate(it.at), text: ago(it.at) }))));
   }
 
-  /* ---- cursor detail, hero only: the column grid appears around the pointer ---- */
-  function heroGrid() {
-    const hero = $('.hero'), grid = $('.hero-grid');
-    for (let i = 1; i <= 12; i++) grid.append(h('i', { 'data-n': String(i).padStart(2, '0') }));
-    if (!finePointer || !motionOK) return;
-    let raf = 0, ev;
-    hero.addEventListener('pointermove', e => {
-      ev = e; if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0; const b = grid.getBoundingClientRect();
-        grid.style.setProperty('--gx', `${ev.clientX - b.left}px`); grid.style.setProperty('--gy', `${ev.clientY - b.top}px`);
-        hero.classList.add('grid-on');
-      });
-    }, { passive: true });
-    hero.addEventListener('pointerleave', () => hero.classList.remove('grid-on'));
-  }
-
-  /* ---- scroll-linked motion, two places only: the hero name drifts apart, the quote inks in word by word ---- */
+  /* ---- scroll-linked motion: the quote lights up word by word ---- */
   function scrollMotion() {
     const q = $('#quote-text');
     const words = q.textContent.trim().split(/\s+/);
     const spans = words.map(w => h('span', { class: 'w', text: w }));
     q.replaceChildren(...spans.flatMap((s, i) => i ? [' ', s] : [s]));
     if (!motionOK) return;
-    const name = $('#hero-name'), hero = $('.hero');
     let raf = 0, lit = -1;
     const update = () => {
       raf = 0;
       const vh = window.innerHeight;
-      name.style.setProperty('--hs', Math.min(1, Math.max(0, scrollY / hero.offsetHeight)).toFixed(3));
       const b = q.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, (vh * 0.9 - b.top) / (b.height + vh * 0.35)));
       const n = Math.round(p * spans.length);
@@ -368,6 +349,31 @@ const GitHubData = (() => {
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
     addEventListener('resize', update);
     update();
+  }
+
+  /* ---- contact form: send without leaving the page; if that fails, offer the same message as a normal email ---- */
+  function talkForm() {
+    const form = $('#talk-form'), status = $('#talk-status'), button = $('button', form);
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (button.disabled) return;
+      const data = Object.fromEntries(new FormData(form));
+      button.disabled = true; button.textContent = 'Sending…'; status.textContent = '';
+      try {
+        const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data), signal: AbortSignal.timeout(20000)
+        });
+        const out = await res.json();
+        if (!res.ok || String(out.success) !== 'true') throw new Error(out.message);
+        form.reset();
+        status.textContent = 'Message sent. I will reply by email.';
+      } catch {
+        const to = form.action.split('/').pop();
+        status.replaceChildren('Your message was not sent, and it is still here. ',
+          h('a', { href: `mailto:${to}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(data.message)}`, text: 'Send it from your email app' }));
+      } finally { button.disabled = false; button.textContent = 'Send message'; }
+    });
   }
 
   /* ---- small detail: live local time in Rochester ---- */
@@ -379,17 +385,32 @@ const GitHubData = (() => {
   }
 
   function chrome() {
-    const head = $('.site-head');
-    const onScroll = () => head.classList.toggle('scrolled', scrollY > 8);
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
     $('#yr').textContent = new Date().getFullYear();
-    const links = [...document.querySelectorAll('.site-nav a')];
-    if (!('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + e.target.id))); }), { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('main > section[id]').forEach(s => io.observe(s));
   }
 
-  heroGrid(); scrollMotion(); clock(); chrome(); preview();
+  /* ---- one screen at a time: #work shows the .view that holds that id; circuit.js flies the camera there ---- */
+  function router() {
+    const html = document.documentElement, views = [...document.querySelectorAll('.view')], baseTitle = document.title;
+    const go = (first) => {
+      const target = document.getElementById(location.hash.slice(1)) || views[0];
+      if (target.id === 'main') return;                       // the skip link
+      const view = target.closest('.view') || views[0], changed = html.dataset.view !== view.id;
+      html.dataset.view = view.id;
+      views.forEach(v => v.classList.toggle('on', v === view));
+      document.querySelectorAll('.site-head a').forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + view.id)));
+      const tab = $('.site-nav [aria-current="true"]');
+      if (tab) tab.closest('.site-nav').scrollLeft = tab.offsetLeft - 40;      // phones: keep the open section's tab in sight
+      document.title = view === views[0] ? baseTitle : `${view.dataset.title} — Aryan Patil`;
+      if (target === view) scrollTo({ top: 0, behavior: 'instant' }); else target.scrollIntoView();
+      if (!first && changed) $('h2,h1', view).focus({ preventScroll: true });
+      if (changed) { dispatchEvent(new CustomEvent('viewchange', { detail: view.id })); dispatchEvent(new Event('scroll')); }
+    };
+    html.classList.add('routed');
+    addEventListener('hashchange', () => go(false));
+    go(true);
+  }
+
+  router(); scrollMotion(); talkForm(); clock(); chrome(); preview();
   GitHubData.getProjects().then(result => {
     renderIndex(result); renderStack(result.projects);
     return GitHubData.getActivity(result.projects);
