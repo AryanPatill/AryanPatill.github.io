@@ -140,6 +140,18 @@ section[id]{scroll-margin-top:calc(var(--head-h) + 1rem)}
 .preview img,.preview svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .preview img[hidden]{display:none}
 
+/* ---------- Side projects ---------- */
+.side-list{border-top:1px solid var(--ink)}
+.side-list > li{display:grid;grid-template-columns:5fr 4fr;column-gap:var(--col-gap);row-gap:1rem;align-items:start;padding-block:1.35rem;border-bottom:1px solid var(--rule)}
+.side-list img{width:100%;height:auto;border:1px solid var(--rule)}
+.side-list h3{font-family:var(--display);font-size:var(--step-2);line-height:1.05}
+.side-list .desc{margin-top:.55rem;color:var(--muted)}
+.side-list .act{display:flex;gap:1.25rem;margin-top:1rem}
+.side-list .act a{font-weight:500;text-decoration:none;border-bottom:1px solid var(--ink)}
+.side-list .act a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+@media (max-width:760px){.side-list > li{grid-template-columns:1fr}}
+@media (max-width:560px){.site-nav li:has(a[href="#side"]){display:none}} /* five links do not fit beside the name */
+
 /* ---------- About ---------- */
 .lede{font-family:var(--display);font-size:var(--step-2);line-height:1.2;max-width:30ch}
 .lede em{font-style:italic}

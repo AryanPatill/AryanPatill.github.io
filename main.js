@@ -13,7 +13,7 @@ const CONFIG = {
   timeoutMs: 7000,
   maxFeatured: 4,
   // Repos that are never shown, in addition to forks, archived repos and the 'hide' topic.
-  alwaysExclude: ['AryanPatill', 'AryanPatill.github.io'],
+  alwaysExclude: ['AryanPatill', 'AryanPatill.github.io', 'it-learns-to-walk'],
   // When no repo carries the 'featured' topic yet, promote the most recently pushed repos
   // that have a description (layout fallback only; add 'featured' topics to take control).
   featuredFallbackCount: 3

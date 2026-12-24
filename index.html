@@ -26,6 +26,7 @@
     <nav class="site-nav" aria-label="Sections">
       <ul>
         <li><a href="#work">Index</a></li>
+        <li><a href="#side">Side</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#stack">Stack</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -65,6 +66,28 @@
     <div class="filters" id="filters" role="group" aria-label="Filter projects by language"></div>
     <p class="sr-only" id="filter-status" aria-live="polite"></p>
     <ol class="rows" id="rows" aria-labelledby="work-title" aria-busy="true"></ol>
+  </section>
+
+  <!-- SIDE PROJECTS (written by hand). To add one: copy an <li>, put it first, and add its repo to CONFIG.alwaysExclude in main.js so the Index does not list it too. -->
+  <section id="side" class="wrap section grid12 sec" aria-labelledby="side-title">
+    <h2 class="sec-title" id="side-title">Side projects</h2>
+    <div class="sec-body">
+      <p class="sec-note">Small things I make to relax and to learn.</p>
+      <ul class="side-list">
+        <li>
+          <img src="images/it-learns-to-walk.webp" alt="A drawn giraffe in a party hat races a striped rival" width="1200" height="675" loading="lazy" decoding="async">
+          <div>
+            <h3>It learns to walk</h3>
+            <p class="desc">An idle game in the browser. Draw any creature, and it finds out by trial and error how to walk with that body. Then it races ten rivals for their hats.</p>
+            <ul class="tags" aria-label="Topics"><li>chill</li><li>game</li><li>javascript</li><li>evolution-strategy</li></ul>
+            <p class="act">
+              <a href="https://0bullet0.itch.io/it-learns-to-walk" rel="noopener">Play on itch.io</a>
+              <a href="https://github.com/AryanPatill/it-learns-to-walk" rel="noopener">Code on GitHub</a>
+            </p>
+          </div>
+        </li>
+      </ul>
+    </div>
   </section>
 
   <!-- ABOUT (+ education) -->
