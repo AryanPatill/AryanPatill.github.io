@@ -357,22 +357,24 @@ const GitHubData = (() => {
     form.addEventListener('submit', async e => {
       e.preventDefault();
       if (button.disabled) return;
-      const data = Object.fromEntries(new FormData(form));
+      const { _gotcha, ...data } = Object.fromEntries(new FormData(form));
+      if (_gotcha) return;                                               // only bots fill the hidden field
       button.disabled = true; button.textContent = 'Sending…'; status.textContent = '';
+      const slow = setTimeout(() => { status.textContent = 'Still sending…'; }, 5000);
       try {
-        const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        const res = await fetch(form.action, {
           method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(data), signal: AbortSignal.timeout(20000)
+          body: JSON.stringify(data), signal: AbortSignal.timeout(30000)
         });
         const out = await res.json();
-        if (!res.ok || String(out.success) !== 'true') throw new Error(out.message);
+        if (!res.ok || !out.ok) throw new Error(JSON.stringify(out));
         form.reset();
         status.textContent = 'Message sent. I will reply by email.';
-      } catch {
-        const to = form.action.split('/').pop();
-        status.replaceChildren('Your message was not sent, and it is still here. ',
-          h('a', { href: `mailto:${to}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(data.message)}`, text: 'Send it from your email app' }));
-      } finally { button.disabled = false; button.textContent = 'Send message'; }
+      } catch (err) {
+        console.warn('Contact form:', err);
+        status.replaceChildren(err.name === 'TimeoutError' ? 'No answer from the mail service, so your message may not have arrived. It is still here. ' : 'Your message was not sent, and it is still here. ',
+          h('a', { href: `${$('.mail').href}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(data.message)}`, text: 'Send it from your email app' }));
+      } finally { clearTimeout(slow); button.disabled = false; button.textContent = 'Send message'; }
     });
   }
 

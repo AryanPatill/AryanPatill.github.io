@@ -292,7 +292,7 @@ const ptr = { x: 0, y: 0, sx: 0, sy: 0 };
 function moveCamera(dt) {
   cam.t = Math.min(1, cam.t + dt / cam.dur);
   if (cam.t > .6) root.classList.remove('opening');
-  cam.now = cam.t < 1 ? mix(cam.from, cam.to, ease(cam.t)) : cam.to;
+  cam.now = cam.t < 1 ? mix(cam.from, cam.to, ease(Math.max(0, cam.t))) : cam.to;
   ptr.sx += (ptr.x - ptr.sx) * Math.min(1, dt * 3); ptr.sy += (ptr.y - ptr.sy) * Math.min(1, dt * 3);
   const { look, pos, cx, cy } = cam.now, dist = pos.distanceTo(look), reach = dist * .07;
   scene.fog.near = Math.max(16, dist * 1.05); scene.fog.far = scene.fog.near + 34;
@@ -314,6 +314,7 @@ function pinLabels() {
 }
 
 /* ---------- loop ---------- */
+let ready = false;                                                    // true once every shader is compiled
 let view = root.dataset.view || 'home', clock = 0, last = 0, raf = 0, slow = 0, ratio = Math.min(devicePixelRatio, 1.75);
 function draw(dt) {
   clock += dt;
@@ -346,10 +347,12 @@ function loop(now) {
   raf = requestAnimationFrame(loop);
 }
 function wake() {
+  if (!ready) return;
   if (!motionOK) { draw(0); return; }
   if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); }
 }
 function resize() {
+  if (!ready) return;
   // the canvas box is the large viewport, so a phone's address bar does not make the scene jump
   W = canvas.clientWidth; H = view === 'home' ? innerHeight : canvas.clientHeight;
   renderer.setPixelRatio(ratio); renderer.setSize(W, H, false); canvas.style.height = H + 'px';
@@ -367,10 +370,18 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && motionOK) {
 if (!motionOK) stops.forEach(s => ['pointerenter', 'pointerleave', 'focus', 'blur'].forEach(ev => s.link.addEventListener(ev, wake)));
 canvas.addEventListener('webglcontextlost', () => { cancelAnimationFrame(raf); root.classList.remove('is-3d'); stops.forEach(s => { s.link.style.transform = ''; }); });
 
+// compile the shaders in the background, for the same target the composer draws to, so the first frame does not freeze the page
+renderer.setRenderTarget(composer.renderTarget1);
+const compiled = renderer.compileAsync(scene, camera);
+renderer.setRenderTarget(null);
+await compiled;
+ready = true;
 root.classList.add('is-3d');
 resize();
 if (motionOK && view === 'home') {                                      // opening shot: from the grid up to the full circuit
   cam.now = { look: gantry.position.clone().add(V(-.6, .5, 0)), pos: gantry.position.clone().add(V(5, 1.9, 2.4)), cx: W / 2, cy: H / 2 }; cam.dur = 2.6; goTo('home');
+  cam.t = -.3;                                                         // hold the shot until the cover opens
   root.classList.add('opening');                                       // text and labels fade in once the camera has nearly settled
   setTimeout(() => root.classList.remove('opening'), 6000);      // safety net: never leave the text hidden
 }
+requestAnimationFrame(() => requestAnimationFrame(reveal));            // index.html: open the cover once a frame is on the screen

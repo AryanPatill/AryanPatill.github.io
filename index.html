@@ -10,6 +10,15 @@
   // Runs before paint: gate JS-only and motion-only styles so the page is fully readable without JS.
   document.documentElement.classList.add('js');
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion-ok');
+  // Opening cover: circuit.js calls reveal() when the 3D scene is ready. Errors and a slow network open it too, so it can never get stuck.
+  document.documentElement.classList.add('loading');
+  function reveal() {
+    const c = document.documentElement.classList;
+    if (c.contains('go') || !c.contains('loading')) return;
+    c.add('go'); setTimeout(() => c.remove('loading', 'go'), 1500);
+  }
+  addEventListener('error', e => { if (e.target === window || e.target.tagName === 'SCRIPT') reveal(); }, true);
+  setTimeout(reveal, 10000);
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +31,21 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
+<!-- Opening cover: five start lights, then a car splits it open from the centre -->
+<div class="cover" aria-hidden="true">
+  <i class="half"></i><i class="half"></i>
+  <div class="lights"><i></i><i></i><i></i><i></i><i></i></div>
+  <i class="seam"></i>
+  <svg class="racer" viewBox="0 0 240 90" width="240" height="90">
+    <path fill="#4A5796" d="M38 4h40v20H38zM38 66h40v20H38zM168 6h34v17h-34zM168 67h34v17h-34z"/>
+    <path fill="#F3F0FF" d="M8 14h16v62H8zM212 12h14v66h-14z"/>
+    <path fill="#C93E2E" d="M60 24h6v42h-6zM182 23h5v44h-5z"/>
+    <path fill="#FF6350" d="M20 38h26l16-16h52l20 12 82 5q10 6 0 12l-82 5-20 12H62L46 52H20z"/>
+    <path fill="#0B0F24" d="M96 36h30q12 9 0 18H96z"/>
+    <circle cx="108" cy="45" r="8" fill="#FFCF4A"/>
+  </svg>
+</div>
 
 <canvas id="circuit" aria-hidden="true"></canvas>
 
@@ -275,14 +299,14 @@
         <h2 class="view-title" id="contact-title" tabindex="-1">Let’s talk</h2>
         <p class="view-note">Send me a message here. It goes straight to my inbox.</p>
       </header>
-      <!-- FormSubmit forwards each message as an email. The first message ever sent makes it ask Aryan to confirm the address. Without JS the form still posts normally. -->
-      <form class="glass talk-form" id="talk-form" action="https://formsubmit.co/aryannpatill18@gmail.com" method="POST">
+      <!-- Formspree forwards each message as an email; settings and past messages are at formspree.io/forms. Without JS the form still posts normally. -->
+      <form class="glass talk-form" id="talk-form" action="https://formspree.io/f/xnpvokva" method="POST">
         <p><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required></p>
         <p><label for="f-subject">Subject</label><input id="f-subject" name="_subject" type="text" maxlength="150" required></p>
         <p class="wide"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="6" maxlength="5000" required></textarea></p>
-        <p class="trap" aria-hidden="true"><label for="f-honey">Leave this empty</label><input id="f-honey" name="_honey" type="text" tabindex="-1" autocomplete="off"></p>
+        <p class="trap" aria-hidden="true"><label for="f-honey">Leave this empty</label><input id="f-honey" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></p>
         <div class="wide send"><button type="submit">Send message</button><p class="sent" id="talk-status" role="status"></p></div>
-        <p class="wide small">Messages are delivered by FormSubmit, which keeps a copy for 30 days.</p>
+        <p class="wide small">Messages are delivered by Formspree, which stores a copy.</p>
       </form>
       <div class="glass">
         <p class="sec-note">Or write to me directly</p>
