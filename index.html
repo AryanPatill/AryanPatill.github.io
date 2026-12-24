@@ -145,6 +145,24 @@
         <h2 class="view-title" id="work-title" tabindex="-1">Projects</h2>
         <p class="view-note">Data engineering, analytics and machine learning. This list updates from GitHub.</p>
       </header>
+      <!-- Newest project, written by hand. Its repo is in CONFIG.alwaysExclude in main.js so the list below does not repeat it. -->
+      <div class="glass">
+        <ul class="side-list">
+          <li>
+            <img src="images/battery-health.webp" alt="The demo: a drawn battery cell at 78.5 % of its rated capacity, with the model’s estimate of 79.0 %" width="1200" height="720" loading="lazy" decoding="async">
+            <div>
+              <p class="sec-note">Newest project</p>
+              <h3>Battery health from part of a charge</h3>
+              <p class="desc">How worn is a lithium-ion battery? My model estimates it from part of one charge, without a full discharge test. On eight lab cells from Oxford it was off by 0.93 percentage points; counting cycles was off by 2.17. Age a real cell in the demo, then try to beat the model.</p>
+              <ul class="tags" aria-label="Topics"><li>python</li><li>machine-learning</li><li>lithium-ion</li><li>state-of-health</li></ul>
+              <p class="act">
+                <a href="https://aryanpatill.github.io/battery-health/demo/" rel="noopener">Try the demo</a>
+                <a href="https://github.com/AryanPatill/battery-health" rel="noopener">Code on GitHub</a>
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
       <div class="glass">
         <p class="status" id="work-status" aria-live="polite">Loading projects from GitHub</p>
         <div class="filters" id="filters" role="group" aria-label="Filter projects by language"></div>
